@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f0e8" />
+  <meta name="description" content="Unser Familien-Rezeptebuch" />
+  <title>Rezeptebuch</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">🍳</span>
+          <h1 class="logo-text">Rezeptebuch</h1>
+        </div>
+        <button class="btn-add" id="btnNeuesRezept" title="Neues Rezept">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Neues Rezept</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter & Suche -->
+    <section class="toolbar">
+      <div class="toolbar-inner">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="suche" class="search-input" placeholder="Rezept suchen…" />
+        </div>
+        <div class="filter-tags" id="filterTags">
+          <button class="tag tag--active" data-kategorie="">Alle</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rezept-Grid -->
+    <main class="main">
+      <div class="rezept-grid" id="rezeptGrid">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Rezepte werden geladen…</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal: Rezept anzeigen -->
+    <div class="modal-overlay" id="modalDetail" hidden>
+      <div class="modal modal--detail">
+        <button class="modal-close" id="btnDetailClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div id="detailContent"></div>
+        <div class="modal-actions">
+          <button class="btn btn--secondary" id="btnDetailEdit">✏️ Bearbeiten</button>
+          <button class="btn btn--danger" id="btnDetailDelete">🗑️ Löschen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Rezept erstellen/bearbeiten -->
+    <div class="modal-overlay" id="modalForm" hidden>
+      <div class="modal modal--form">
+        <button class="modal-close" id="btnFormClose">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <h2 class="modal-title" id="formTitle">Neues Rezept</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="fTitel">Titel *</label>
+          <input type="text" id="fTitel" class="form-input" placeholder="z.B. Omas Apfelkuchen" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fKategorie">Kategorie *</label>
+            <select id="fKategorie" class="form-input">
+              <option value="">— wählen —</option>
+              <option>Frühstück</option>
+              <option>Suppe</option>
+              <option>Hauptgericht</option>
+              <option>Beilage</option>
+              <option>Salat</option>
+              <option>Dessert</option>
+              <option>Kuchen & Backen</option>
+              <option>Snack</option>
+              <option>Getränk</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="fZeit">Zubereitungszeit</label>
+            <input type="text" id="fZeit" class="form-input" placeholder="z.B. 30 Min." />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fPortionen">Portionen</label>
+          <input type="text" id="fPortionen" class="form-input" placeholder="z.B. 4 Personen" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fZutaten">Zutaten</label>
+          <textarea id="fZutaten" class="form-input form-textarea" rows="5" placeholder="Eine Zutat pro Zeile&#10;z.B. 200g Mehl&#10;2 Eier&#10;1 Prise Salz"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fZubereitung">Zubereitung</label>
+          <textarea id="fZubereitung" class="form-input form-textarea" rows="7" placeholder="Schritt für Schritt beschreiben…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fTags">Tags (kommagetrennt)</label>
+          <input type="text" id="fTags" class="form-input" placeholder="z.B. vegetarisch, schnell, Kinder" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fNotiz">Notizen & Tipps</label>
+          <textarea id="fNotiz" class="form-input form-textarea" rows="3" placeholder="Persönliche Tipps, Varianten…"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn--secondary" id="btnFormCancel">Abbrechen</button>
+          <button class="btn btn--primary" id="btnFormSave">💾 Speichern</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
